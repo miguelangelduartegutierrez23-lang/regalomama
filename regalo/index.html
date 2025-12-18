@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>regalo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Mensaje principal (centrado y rosa pastel brillante) -->
+  <h1 class="mensaje-regalo titulo-navidad">
+  <!-- FELIZ CUMPLEAÑOS -->
+  <span>F</span><span>E</span><span>L</span><span>I</span><span>Z</span>
+  <br>
+  <span>C</span><span>U</span><span>M</span><span>P</span><span>L</span><span>E</span><span>A</span><span>Ñ</span><span>O</span><span>S</span>
+  <br>
+  <!-- Y FELIZ NAVIDAD ¡MAMA! -->
+  <span>Y</span>
+  <br>
+  <span>F</span><span>E</span><span>L</span><span>I</span><span>Z</span>
+  <br>
+  <span>N</span><span>A</span><span>V</span><span>I</span><span>D</span><span>A</span><span>D</span>
+  <br>
+  <span>¡</span><span>M</span><span>A</span><span>M</span><span>A</span><span>!</span>
+</h1>
+
+
+<section class="poema-feliz-cumple">
+  <h2>Poema de Feliz Cumpleaños 🎂🌹</h2>
+
+  <p>
+    Hoy celebramos tu vida, un regalo que ilumina cada día,<br>
+    porque tu presencia hace más grande cualquier alegría.
+  </p>
+
+  <p>
+    En este cumpleaños, deseo que encuentres calma y sonrisas,<br>
+    que cada paso que des te acerque a las cosas más bonitas.
+  </p>
+
+  <p>
+    Feliz cumpleaños, mama, persona fuerte y especial,<br>
+    que este nuevo año te traiga paz, amor y bienestar.
+  </p>
+
+  <p>
+    Y que estas palabras sean mi manera de agradecerte,<br>
+    por estar, por escuchar, y por lo mucho que vales siempre.
+  </p>
+
+  <p class="firma-romantica">
+    Con cariño y respeto… ❤️
+  </p>
+</section>
+
+
+  <!-- Guirnalda navideña alrededor de la página -->
+  <div class="luces-navidad" id="luces-container"></div>
+
+  <script>
+    const cont = document.getElementById("luces-container");
+    const cantidad = 80; // Número de luces
+
+    for (let i = 0; i < cantidad; i++) {
+      const luz = document.createElement("div");
+      luz.classList.add("luz");
+
+      if (i < cantidad / 4) {
+        luz.style.top = "0px";
+        luz.style.left = (i * (100 / (cantidad / 4))) + "vw";
+      } else if (i < cantidad / 2) {
+        luz.style.right = "0px";
+        luz.style.top = ((i - cantidad / 4) * (100 / (cantidad / 4))) + "vh";
+      } else if (i < cantidad * 0.75) {
+        luz.style.bottom = "0px";
+        luz.style.left = ((i - cantidad / 2) * (100 / (cantidad / 4))) + "vw";
+      } else {
+        luz.style.left = "0px";
+        luz.style.top = ((i - cantidad * 0.75) * (100 / (cantidad / 4))) + "vh";
+      }
+
+      cont.appendChild(luz);
+    }
+  </script>
+
+</body>
+</html>
+
+<section class="agradecimientos">
+  <h2>Agradecimientos 🌹</h2>
+
+  <p>
+    Gracias por cada palabra que has compartido conmigo,  
+    por tu tiempo, por tu paciencia y por tu manera tan especial de ser.
+  </p>
+
+  <p>
+    Agradezco cada conversación, cada risa que hemos compartido  
+    y cada momento en el que has estado presente cuando lo necesitaba.
+  </p>
+
+  <p>
+    Eres una persona valiosa, y quiero que sepas que aprecio  
+    todo lo que haces, incluso las pequeñas cosas que quizá no notas.
+  </p>
+
+  <p class="firma-romantica">
+    Con respeto y cariño sincero ❤️
+  </p>
+  </section>
+<section class="carta-digital" id="cartaDigital">
+  <div class="sobre" onclick="abrirCarta()">
+    <div class="tapa"></div>
+    <p class="texto-abrir">Haz clic para abrir la carta 💌</p>
+  </div>
+
+  <div class="contenido-carta">
+    <h2>Carta Digital 💌</h2>
+    <p>
+      Querida mamá, hoy celebro tu vida y todo lo maravilloso que aportas a la nuestra.  
+      Cada día contigo es un regalo y cada sonrisa tuya ilumina mi corazón.En este cumpleaños, deseo que la alegría, la salud y el amor te acompañen siempre,  
+      que todos tus sueños se hagan realidad y que la felicidad nunca te falte.
+    </p>
+
+    <p>
+      Y en esta Navidad, que la paz y la magia de estas fechas llenen tu corazón,  
+      rodeada de amor, abrazos y momentos inolvidables,Gracias por tu cariño incondicional, tu paciencia infinita y por ser la mejor mamá del mundo.  
+      Te quiero más de lo que las palabras pueden expresar. ❤️
+     </p>
+
+    <p class="firma-romantica"> ❤️</p>
+
+    <button class="btn-cerrar" onclick="cerrarCarta()">Cerrar</button>
+  </div>
+</section>
+
+<script>
+  function abrirCarta() {
+    const carta = document.getElementById("cartaDigital");
+    carta.classList.add("abierta");
+  }
+
+  function cerrarCarta() {
+    const carta = document.getElementById("cartaDigital");
+    carta.classList.remove("abierta");
+  }
+</script>
+
+<section class="seccion-nieve" id="seccionNieve">
+  <h2>Sección con Nieve ❄️✨</h2>
+  <p>
+    Haz clic en el botón para disfrutar de copos de nieve cayendo por toda la pantalla.
+  </p>
+  <button id="btnNieve">Generar nieve 🌟</button>
+
+  <!-- Contenedor de copos -->
+  <div id="nieve-container"></div>
+</section>
+
+<script>
+  const btnNieve = document.getElementById("btnNieve");
+  const contenedorNieve = document.getElementById("nieve-container");
+  let velocidad = 1;
+
+  btnNieve.addEventListener("click", () => {
+    velocidad += 0.5; // Cada clic aumenta la cantidad/velocidad de copos
+    generarCopos(10); // Genera 10 copos por clic
+  });
+
+  function generarCopos(cantidad) {
+  for (let i = 0; i < cantidad; i++) {
+    const copo = document.createElement("div");
+    copo.classList.add("copo");
+    copo.style.left = Math.random() * 100 + "vw";
+    // Duración más lenta, entre 5 y 10 segundos
+    copo.style.animationDuration = (5 + Math.random() * 5) + "s";
+    contenedorNieve.appendChild(copo);
+
+    copo.addEventListener("animationend", () => {
+      copo.remove();
+    });
+  }
+}
+
+</script>
+
+<section class="mensaje-letra">
+  <h2>Mensaje letra por letra ❤️❤️</h2>
+  <p id="textoMensaje"></p>
+</section>
+
+<script>
+const texto = `Querida mamá, hoy quiero aprovechar esta carta para desearte un feliz cumpleaños y una maravillosa Navidad. 🎄❤️
+
+Sé que a veces he cometido errores y que hemos tenido discusiones que nos han dolido a los dos. 😔💌  
+Quiero pedirte perdón por todo eso, por no siempre entenderte o por no actuar como debí.  
+
+Gracias por tu paciencia infinita, por tu amor incondicional y por estar siempre a mi lado. 🌹✨  
+Eres la mejor mamá del mundo y deseo que este año nuevo de tu vida esté lleno de alegría, paz y amor. 💖🎂
+
+Te quiero con todo mi corazón, y siempre querré que estemos unidos y felices. 💝🎶`;
+
+const p = document.getElementById("textoMensaje");
+let index = 0;
+
+// Lista de emojis que queremos animar
+const emojis = ["🎄","❤️","😔","💌","🌹","✨","💖","🎂","💝","🎶"];
+
+function escribirLetra() {
+  if (index < texto.length) {
+    const char = texto.charAt(index);
+
+    // Si es emoji, envolver en span para animación
+    if (emojis.includes(char)) {
+      const span = document.createElement("span");
+      span.textContent = char; // textContent asegura que se vea correctamente
+      span.style.display = "inline-block";
+      span.style.animation = "moverEmoji 1.5s infinite alternate";
+      p.appendChild(span);
+    } else {
+      // Texto normal y saltos de línea
+      if (char === "\n") {
+        p.appendChild(document.createElement("br"));
+      } else {
+        p.appendChild(document.createTextNode(char));
+      }
+    }
+
+    index++;
+    setTimeout(escribirLetra, 50); // Velocidad de escritura
+  }
+}
+
+escribirLetra();
+</script>
+
+<section class="mensaje-cumple">
+  <h2>Mensaje largo de cumpleaños 🌹🌹</h2>
+  <p>
+    Mamá, hoy es un día especial no solo porque celebramos tu cumpleaños, sino porque celebramos la alegría de tenerte en nuestras vidas. Cada año que pasa me doy cuenta de lo afortunado que soy de llamarte mamá. Eres la fuerza silenciosa que sostiene, la mano que guía sin soltar, la sonrisa que ilumina incluso los días más grises.
+  </p>
+  <p>
+    Gracias por cada consejo, por cada palabra de aliento y por cada sacrificio que hiciste sin pedir nada a cambio. Gracias por tu amor, ese amor que es tan grande que a veces no sé cómo agradecerlo con palabras. Me enseñaste valores, me enseñaste a ser fuerte, me enseñaste a no rendirme, y aún hoy sigues siendo ese refugio al que siempre puedo volver.
+  </p>
+  <p>
+    En este día tan especial quiero que recuerdes algo: mereces todo lo bueno que la vida pueda darte. Mereces alegría, paz, salud, abrazos sinceros, momentos tranquilos y sueños cumplidos. Ojalá este nuevo año de vida venga cargado de bendiciones y de motivos para sonreír, porque tú has sido motivo de muchas sonrisas para quienes te quieren.
+  </p>
+  <p>
+    Que hoy te sientas celebrada, amada y valorada. Que sientas el cariño de quienes te rodean y que nunca olvides lo importante que eres. Gracias por ser mi ejemplo, mi apoyo, mi guía y mi corazón. Feliz cumpleaños, mamá. Te quiero con todo lo que soy y con todo lo que seré. 🎂❤️
+  </p>
+</section>
+
+<section class="mensaje-navidad">
+  <h2>Mensaje Largo de Navidad para Mamá 🌹🌹</h2>
+  <p>
+    Mamá, llegó la Navidad, esa época en la que todo parece detenerse un momento para recordarnos lo verdaderamente importante: la familia, el amor y las personas que hacen que la vida tenga sentido. Y tú eres el corazón de todo eso. Eres el centro de nuestro hogar, la luz que nunca se apaga, la calma que abraza incluso en los días difíciles.
+  </p>
+  <p>
+    Hoy quiero decirte que gracias a ti, la Navidad siempre ha tenido un significado especial. No por los regalos, ni por las luces, sino por la forma en que llenas cada rincón con tu cariño. Tus detalles, tu forma de cuidar, tu manera de hacer que todo sea más bonito… eso es lo que convierte estas fechas en algo único.
+  </p>
+  <p>
+    Gracias por tu paciencia, por tu fortaleza, por todo lo que haces sin que nadie te lo pida, por dar amor incluso cuando estás cansada. Gracias por enseñarme que la Navidad no es solo una celebración, sino un recordatorio de que la vida se vive mejor cuando se comparte desde el amor.
+  </p>
+  <p>
+    En esta Navidad deseo que tu corazón esté lleno de paz, que encuentres momentos de descanso, que recibas el cariño que tanto das y que sientas lo importante que eres para nosotros. Que las luces te recuerden lo mucho que iluminas nuestras vidas y que cada abrazo sea un recordatorio del amor infinito que te tenemos.
+  </p>
+  <p>
+    Que esta Navidad te regale calma, alegría y esperanza. Y que el año que viene llegue con nuevas oportunidades para sonreír, para cumplir sueños y para seguir construyendo momentos hermosos juntos.
+    Feliz Navidad, mamá. Gracias por ser mi hogar, mi guía y mi milagro de todos los días. 🎄❤️
+  </p>
+</section>
+
+<section class="lista-amor">
+  <h2>💖 Lista de Cosas que Amo de Ti 🌹🌹</h2>
+  <p>
+    Amo tu manera de cuidar sin pedir nada a cambio.<span class="emoji">❤️</span><br>
+    Amo tu forma de amar: sincera, grande y honesta.<span class="emoji">❤️</span><br>
+    Amo tus consejos, porque siempre llegan en el momento justo.<span class="emoji">❤️</span><br>
+    Amo tus regaños, porque sé que vienen del amor.<span class="emoji">❤️</span><br>
+    Amo tu valentía para enfrentar lo que sea.<span class="emoji">❤️</span><br>
+    Amo tu ejemplo de trabajo y esfuerzo.<span class="emoji">❤️</span><br>
+    Amo tu fe en mí, incluso cuando yo dudo.<span class="emoji">❤️</span><br>
+    Amo tu humildad.<span class="emoji">❤️</span><br>
+    Amo tu manera de cuidar sin pedir nada a cambio.<span class="emoji">❤️</span>
+  </p>
+</section>
+
+<section class="gracias-mama">
+  <h2> Gracias Mamá 🌹🌹</h2>
+  <p>
+    Gracias por darme la vida.<span class="emoji">🌹</span><br>
+    Gracias por nunca soltarme, incluso cuando yo quería rendirme.<span class="emoji">🌹</span><br>
+    Gracias por tu forma de preocuparte por mí.<span class="emoji">🌹</span><br>
+    Gracias por tus sacrificios, incluso los que nunca dijiste.<span class="emoji">🌹</span><br>
+    Gracias por creer en mí cuando ni yo creía.<span class="emoji">🌹</span><br>
+    Gracias por tus regaños que me enseñaron a ser mejor.<span class="emoji">🌹</span><br>
+    Gracias por tu dedicación diaria.<span class="emoji">🌹</span><br>
+    Gracias por cocinarme con amor.<span class="emoji">🌹</span><br>
+    Gracias por cuidarme cuando estaba enfermo.<span class="emoji">🌹</span><br>
+    Gracias por tu ejemplo de vida.<span class="emoji">🌹</span><br>
+    Gracias por darme valores.<span class="emoji">🌹</span><br>
+    Gracias por tu sinceridad.<span class="emoji">🌹</span><br>
+    Gracias por tus sacrificios silenciosos.<span class="emoji">🌹</span><br>    
+    Gracias por apoyarme en mis sueños.<span class="emoji">🌹</span>
+  </p>
+</section>
+
+<section class="regalo-virtual">
+  <h2>Regalo Virtual💖</h2>
+
+  <div class="caja-regalo">
+    <div class="sobre" id="sobre">
+      <div class="tapa"></div>
+      <div class="contenido-carta">
+        <p id="mensaje">¡Introduce un código para canjear tu regalo! 💖</p>
+
+        <input type="text" id="codigoInput" placeholder="Escribe tu código aquí">
+        <button id="canjearBtn">Canjear</button>
+        <button id="borrarBtn">Borrar</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="musica" src="music1.mp3" preload="auto"></audio>
+</section>
+
+<script>
+  const sobre = document.getElementById("sobre");
+  const contenido = sobre.querySelector(".contenido-carta");
+  const mensaje = document.getElementById("mensaje");
+  const input = document.getElementById("codigoInput");
+  const canjearBtn = document.getElementById("canjearBtn");
+  const borrarBtn = document.getElementById("borrarBtn");
+  const musica = document.getElementById("musica");
+
+  const codigos = {
+    "GWE1HF": "Vale por una noche de pelis juntos.💖",
+    "HFT2RE": "Vale por una caminata tranquila contigo.💖",
+    "TRE3GW": "Vale por un recordatorio: “Eres una buena persona”.💖",
+    "RFH4TG": "Vale por ayudarte en la cocina cuando lo necesites.💖"
+  };
+
+  // Abrir/cerrar sobre
+  sobre.addEventListener("click", (e) => {
+    if (e.target.tagName === "BUTTON" || e.target.tagName === "INPUT") return;
+
+    sobre.classList.toggle("abierta");
+
+    if (sobre.classList.contains("abierta")) {
+      contenido.style.display = "block";
+      musica.play().catch(err => console.log("Error al reproducir audio:", err));
+    } else {
+      contenido.style.display = "none";
+      musica.pause();
+      musica.currentTime = 0;
+      mensaje.textContent = "¡Introduce un código para canjear tu regalo! 💖";
+      input.value = "";
+    }
+  });
+
+  function canjearCodigo() {
+    const codigo = input.value.toUpperCase();
+    if (codigos[codigo]) {
+      mensaje.textContent = codigos[codigo];
+    } else {
+      mensaje.textContent = "Código inválido. Intenta de nuevo 💖";
+    }
+  }
+
+  canjearBtn.addEventListener("click", canjearCodigo);
+  input.addEventListener("keypress", (e) => {
+    if (e.key === "Enter") canjearCodigo();
+  });
+
+  borrarBtn.addEventListener("click", () => {
+    input.value = "";
+    mensaje.textContent = "¡Introduce un código para canjear tu regalo! 💖";
+  });
+</script>
+
+<section class="recuerdos">
+  <h2>Recuerdos💖</h2>
+ 
+  <div class="cuadricula-recuerdos">
+    <div class="cuadro">
+      <img src="mama1.jpg" alt="Recuerdo 1">
+      <div class="texto-recuerdo">
+        <p>25 de diciembre 2018 el asado que haciamos ese dia en la casa de mi abuela  para celebrar tu cumpleaños y pasar un rato juntos , aun que yo no era muy de estar en esos momento de compartir por que no  me ha gustado mucho  con solo escucharlos reir me sentia relativamente bien  😊😊😊 </p>
+      </div>
+    </div>
+    <div class="cuadro">
+      <img src="mama2.jpg" alt="Recuerdo 2">
+      <div class="texto-recuerdo">
+        <p>6 de abril 2022 en este dia fuimos a dicho mirarador en puerto lopez para pasar el tiempo "y pasar en familia un rato"</p>
+      </div>
+    </div>
+    <div class="cuadro">
+      <img src="mama3.jpg" alt="Recuerdo 3">
+      <div class="texto-recuerdo">
+        <p>6 de abril 2022 en dicho  mirador hicimos varias cosas para pasar le rato y disfrutar el tiempo y cambiar de ambiente un rato </p>
+      </div>
+    </div>
+    <div class="cuadro">
+      <img src="mama4.jpg" alt="Recuerdo 4">
+      <div class="texto-recuerdo">
+        <p>1 de julio 2018  en este fue unaa vezz que si recuerdo era que venimos aca de paseo y nos vinimos a cierto mirador donde se podia ir a pescar </p>
+      </div>
+    </div>
+    <div class="cuadro">
+      <img src="mama5.jpg" alt="Recuerdo 5">
+      <div class="texto-recuerdo">
+        <p>14 de mayo 2012 en este fue un dia en el colegio de bogota en el que se estaba celebrando  uno de mis cumpleaños que ese dia se llevo una torta de super man y bueno fue un dia relativamente divertido </p>
+      </div>
+    </div>
+    <div class="cuadro">
+      <img src="mama6.jpg" alt="Recuerdo 6">
+      <div class="texto-recuerdo">
+        <p>17 de mayo 2025 fue la primera vez que pude salir de rumba con ustedes y experimentar que se sentia ir a un bar de rock de noche y tambie fue jjaja la primera vez que experimente estar borracho fuera de la casa fue un dia que sali de mi zona de confort y hacer cosas y jugar cosas que tal vez no me llamaba la antencion pero con ustedes quise intentar aver  y estuvo bien🖤🖤🖤 </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sección Raspadito (HTML + JS juntos) -->
+<section class="scratch-section">
+  <h2>Panel con “raspadito” (scratch card) para revelar un mensaje</h2>
+
+  <div class="scratch-container" style="width:300px;margin:0 auto;position:relative;">
+    <div class="scratch-message" style="background:#ffb3d9;padding:20px;border-radius:15px;color:#6b0034;width:300px;height:200px;box-sizing:border-box;position:absolute;top:0;left:0;display:flex;align-items:center;justify-content:center;text-align:center;z-index:1;">
+      <p style="margin:0;">Eres una de las persona mas importante en mi vida ❤️</p>
+    </div>
+
+    <canvas id="scratchCanvas" width="300" height="200" style="position:absolute;top:0;left:0;border-radius:15px;z-index:2;cursor:pointer;"></canvas>
+  </div>
+</section>
+
+<script>
+(function(){
+  const canvas = document.getElementById('scratchCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+
+  // radio del "raspador"
+  const RADIUS = 20;
+
+  // estado dibujo
+  let isDrawing = false;
+
+  // pinta la capa gris (o de textura) que se raspa
+  function paintOverlay() {
+    // asegúrate de usar composite por defecto antes de rellenar
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.clearRect(0, 0, W, H);
+    // color sólido (puedes sustituir por pattern/image si quieres)
+    ctx.fillStyle = '#b3b3b3';
+    ctx.fillRect(0, 0, W, H);
+
+    // opcional: añadir un poco de brillo/ruido (simple)
+    // aquí lo omitimos para simplicidad
+  }
+
+  // inicial
+  paintOverlay();
+  canvas.style.opacity = '1';
+  canvas.style.display = 'block';
+
+  // convertir evento (mouse o touch) a coordenadas del canvas
+  function getPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return {
+      x: clientX - rect.left,
+      y: clientY - rect.top
+    };
+  }
+
+  // raspar un círculo en (x,y)
+  function eraseAt(x, y) {
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.beginPath();
+    ctx.arc(x, y, RADIUS, 0, Math.PI * 2, false);
+    ctx.fill();
+  }
+
+  // eventos
+  function onDown(e) {
+    e.preventDefault();
+    isDrawing = true;
+    const p = getPos(e);
+    eraseAt(p.x, p.y);
+  }
+  function onMove(e) {
+    if (!isDrawing) return;
+    const p = getPos(e);
+    eraseAt(p.x, p.y);
+  }
+  function onUp(e) {
+    if (!isDrawing) return;
+    isDrawing = false;
+    checkClearedAndMaybeRestore();
+  }
+
+  // calcular porcentaje raspado y, si supera umbral, "revelar" y restaurar después de 5s
+  function checkClearedAndMaybeRestore() {
+    // lee los datos de la capa
+    try {
+      const img = ctx.getImageData(0, 0, W, H);
+      const totalPixels = img.data.length / 4;
+      let cleared = 0;
+      // contamos píxeles con alpha === 0 (transparentes)
+      for (let i = 0; i < img.data.length; i += 4) {
+        if (img.data[i + 3] === 0) cleared++;
+      }
+      const percent = cleared / totalPixels;
+      // console.log('raspado:', Math.round(percent*100) + '%');
+
+      // umbral: 25% (ajusta si quieres)
+      if (percent >= 0.25) {
+        // ocultar suavemente el canvas para mostrar el mensaje
+        canvas.style.transition = 'opacity 0.4s';
+        canvas.style.opacity = '0';
+        // después de la transición lo ocultamos del todo
+        setTimeout(() => {
+          canvas.style.display = 'none';
+        }, 450);
+
+        // 5 segundos después -> restaurar la capa y volver a mostrar el canvas
+        setTimeout(() => {
+          // volver a pintar la capa
+          paintOverlay();
+          canvas.style.display = 'block';
+          // forzar reflow antes de animar opacidad
+          void canvas.offsetWidth;
+          canvas.style.opacity = '1';
+        }, 5000);
+      }
+    } catch (err) {
+      // si getImageData falla (cross-origin), simplemente restauramos la capa después de 5s
+      console.warn('No se pudo leer píxeles, restaurando por seguridad:', err);
+      canvas.style.transition = 'opacity 0.4s';
+      canvas.style.opacity = '0';
+      setTimeout(() => { canvas.style.display = 'none'; }, 450);
+      setTimeout(() => { paintOverlay(); canvas.style.display = 'block'; canvas.style.opacity = '1'; }, 5000);
+    }
+  }
+
+  // listeners mouse
+  canvas.addEventListener('mousedown', onDown);
+  window.addEventListener('mousemove', function(e){ if (isDrawing) onMove(e); });
+  window.addEventListener('mouseup', onUp);
+
+  // listeners touch (móviles)
+  canvas.addEventListener('touchstart', onDown, {passive:false});
+  canvas.addEventListener('touchmove', function(e){ if (isDrawing) onMove(e); }, {passive:false});
+  window.addEventListener('touchend', onUp);
+
+  // seguridad: si por cualquier razón el canvas fue ocultado manualmente, permitir restaurar con doble click
+  canvas.addEventListener('dblclick', () => {
+    paintOverlay();
+    canvas.style.display = 'block';
+    canvas.style.opacity = '1';
+  });
+})();
+</script>
+<section class="estrellas-section">
+  <h2>Estrellas con Mensajes ✨</h2>
+
+  <div class="estrellas-contenedor">
+    <div class="estrella" data-frase="Gracias por todo lo que haces por mí, mamá 💛">⭐</div>
+    <div class="estrella" data-frase="Eres mi ejemplo y mi fuerza cada día 🌟">⭐</div>
+    <div class="estrella" data-frase="Tu amor siempre me ha hecho sentir seguro 💕">⭐</div>
+    <div class="estrella" data-frase="Gracias por cuidarme incluso cuando estás cansada 💛">⭐</div>
+    <div class="estrella" data-frase="No hay abrazo más bonito que el tuyo 🤍">⭐</div>
+  </div>
+
+  <div id="mensaje-estrella" class="mensaje-estrella"></div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const estrellas = document.querySelectorAll(".estrella");
+  const mensaje = document.getElementById("mensaje-estrella");
+  let estrellaActiva = null;
+
+  estrellas.forEach(estrella => {
+    estrella.addEventListener("click", () => {
+      const frase = estrella.getAttribute("data-frase");
+
+      // Si la misma estrella ya estaba abierta → la cierra
+      if (estrellaActiva === estrella) {
+        mensaje.textContent = "";
+        estrellaActiva.classList.remove("activa");
+        estrellaActiva = null;
+        return;
+      }
+
+      // Cerrar la anterior
+      if (estrellaActiva) {
+        estrellaActiva.classList.remove("activa");
+      }
+
+      // Abrir nueva
+      estrellaActiva = estrella;
+      estrellaActiva.classList.add("activa");
+      mensaje.textContent = frase;
+    });
+  });
+});
+</script>
+<section class="section-box" id="section-abrazos">
+  <h2>Botón de “Dame un abrazo virtual”</h2>
+
+  <div class="section-content">
+    <button id="btn-abrazos" class="btn-abrazos">Dame un abrazo virtual 🤗</button>
+
+    <!-- MUY IMPORTANTE: DEBE EXISTIR ESTE DIV -->
+    <div id="abrazo-container" class="abrazo-container"></div>
+  </div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  const boton = document.getElementById("btn-abrazos");
+  const cont = document.getElementById("abrazo-container");
+
+  boton.addEventListener("click", () => {
+    let cantidad = Math.floor(Math.random() * 6) + 12;
+
+    for (let i = 0; i < cantidad; i++) {
+      const e = document.createElement("div");
+      e.classList.add("emoji-abrazo");
+      e.textContent = "🤗";
+
+      // Posición random
+      e.style.left = Math.random() * 90 + "%";
+
+      // Tamaño random
+      e.style.fontSize = (Math.random() * 20 + 28) + "px";
+
+      cont.appendChild(e);
+
+      // Se elimina después de 4 segundos
+      setTimeout(() => e.remove(), 4000);
+    }
+  });
+
+});
+</script>
+
+<section class="mariposas-section">
+    <h2>Mariposas con mensajes 🦋</h2>
+
+    <div class="rosas-m izquierda">🌹</div>
+    <div class="rosas-m derecha">🌹</div>
+
+    <button class="btn-mariposa" onclick="crearMariposa()">Soltar mariposa</button>
+
+    <div id="areaMariposas"></div>
+
+    <script>
+        const frases = [
+            "Gracias por todo mamá 💖",
+            "Eres lo mejor que tengo 🌟",
+            "Tu amor me hace fuerte 💕",
+            "Siempre serás mi hogar 🌸",
+            "Gracias por cuidarme siempre 💗",
+            "Te quiero con todo mi corazón 💞"
+        ];
+
+        let posiciones = [10, 80, 150, 220, 290, 360, 430, 500, 570, 640];
+        let ultimaPosicion = -1;
+
+        function crearMariposa() {
+
+            // ===== Elige una posición horizontal diferente a la anterior =====
+            let pos;
+            do {
+                pos = posiciones[Math.floor(Math.random() * posiciones.length)];
+            } while (pos === ultimaPosicion);
+
+            ultimaPosicion = pos;
+
+            // Crear el contenedor
+            const mariposa = document.createElement("div");
+            mariposa.classList.add("mariposa");
+            mariposa.style.left = pos + "px";  // ← CADA MENSAJE EN SU CARRIL
+
+            // Elegir mensaje
+            const frase = document.createElement("div");
+            frase.classList.add("frase-mariposa");
+            frase.innerText = frases[Math.floor(Math.random() * frases.length)];
+
+            mariposa.innerHTML = "🦋";
+            mariposa.appendChild(frase);
+
+            document.getElementById("areaMariposas").appendChild(mariposa);
+
+            // Eliminar después de 5 segundos
+            setTimeout(() => {
+                mariposa.remove();
+            }, 5000);
+        }
+    </script>
+</section>
+
+<section class="burbujas-section">
+  <h2>Burbujas con Mensajes ✨</h2>
+
+  <div class="burbujas-contenedor">
+    <!-- burbujas generadas por JS -->
+  </div>
+</section>
+<script>
+  let mensajesOriginales = [
+    "Eres muy especial para mí ❤️",
+    "Gracias por todo lo que haces 🌟",
+    "Eres una gran mamá 💖",
+    "Siempre te llevo en mi corazón 🌷",
+    "Tu amor me da fuerza 💛",
+    "Gracias por cuidarme siempre 💗"
+  ];
+
+  // Copia que iremos usando sin repetir
+  let mensajesRestantes = [...mensajesOriginales];
+
+  const contenedor = document.querySelector(".burbujas-contenedor");
+
+  function obtenerMensajeSinRepetir() {
+    // Si ya usamos todos → reiniciar
+    if (mensajesRestantes.length === 0) {
+      mensajesRestantes = [...mensajesOriginales];
+    }
+
+    // Tomar uno aleatorio de la lista restante
+    const index = Math.floor(Math.random() * mensajesRestantes.length);
+    const mensaje = mensajesRestantes[index];
+
+    // Eliminarlo para que no vuelva a salir enseguida
+    mensajesRestantes.splice(index, 1);
+
+    return mensaje;
+  }
+
+  function crearBurbuja() {
+    const burbuja = document.createElement("div");
+    burbuja.classList.add("burbuja");
+
+    // mensaje sin repetir
+    burbuja.innerText = obtenerMensajeSinRepetir();
+
+    // posición aleatoria horizontal
+    burbuja.style.left = Math.random() * 90 + "%";
+
+    // tamaño random
+    const size = Math.random() * 50 + 60;
+    burbuja.style.width = size + "px";
+    burbuja.style.height = size + "px";
+
+    // explotar al tocar
+    burbuja.addEventListener("click", () => {
+      burbuja.classList.add("explotar");
+      setTimeout(() => burbuja.remove(), 400);
+    });
+
+    contenedor.appendChild(burbuja);
+
+    // desaparecer sola
+    setTimeout(() => burbuja.remove(), 6000);
+  }
+
+  // crear burbujas continuamente
+  setInterval(crearBurbuja, 1200);
+</script>
+
+
+<section class="enseñanzas-mama">
+  <h2>Palabras sobre las enseñanzas que me ha dejado 🌹🌹</h2>
+  <p>
+    Gracias por enseñarme a ser paciente y escuchar a los demás.<span class="emoji">🌹</span><br>
+    Gracias por mostrarme la importancia de la honestidad.<span class="emoji">🌹</span><br>
+    Gracias por enseñarme a valorar las pequeñas cosas de la vida.<span class="emoji">🌹</span><br>
+    Gracias por enseñarme a enfrentar los retos con valentía.<span class="emoji">🌹</span><br>
+    Gracias por enseñarme a ser agradecido por lo que tengo.<span class="emoji">🌹</span><br>
+    Gracias por enseñarme a ayudar a otros sin esperar nada a cambio.<span class="emoji">🌹</span><br>
+    Gracias por enseñarme a confiar en mí mismo.<span class="emoji">🌹</span><br>
+    Gracias por enseñarme a no rendirme ante las dificultades.<span class="emoji">🌹</span>
+  </p>
+</section>
+
+<section class="frases-mama">
+  <h2>Una frase especial para cada mes del año 🌹🌹</h2>
+  <p>
+    <strong>Enero:</strong> "Comienza con ilusión y todo será posible."<span class="emoji">🌹</span><br>
+    <strong>Febrero:</strong> "El amor y la gratitud transforman los días."<span class="emoji">🌹</span><br>
+    <strong>Marzo:</strong> "Sé paciente, que todo llega a su tiempo."<span class="emoji">🌹</span><br>
+    <strong>Abril:</strong> "No temas equivocarte, aprende de cada experiencia."<span class="emoji">🌹</span><br>
+    <strong>Mayo:</strong> "La familia es el tesoro más grande."<span class="emoji">🌹</span><br>
+    <strong>Junio:</strong> "El esfuerzo constante trae grandes recompensas."<span class="emoji">🌹</span><br>
+    <strong>Julio:</strong> "Escucha con atención y aprende de los demás."<span class="emoji">🌹</span><br>
+    <strong>Agosto:</strong> "Ayuda a quienes lo necesiten, siempre."<span class="emoji">🌹</span><br>
+    <strong>Septiembre:</strong> "Sé agradecido por cada día que recibes."<span class="emoji">🌹</span><br>
+    <strong>Octubre:</strong> "Cuida tu salud, cuerpo y mente son uno."<span class="emoji">🌹</span><br>
+    <strong>Noviembre:</strong> "Comparte tus alegrías y multiplica la felicidad."<span class="emoji">🌹</span><br>
+    <strong>Diciembre:</strong> "Recuerda siempre lo aprendido y celebra los logros."<span class="emoji">🌹</span>
+  </p>
+</section>
+
+<section class="sacrificios-mama">
+  <h2>Un agradecimiento por sus sacrificios 🌹🌹</h2>
+  <p>
+    Gracias por trabajar tanto para darme un buen futuro.<span class="emoji">🌹</span><br>
+    Gracias por renunciar a cosas que querías para priorizarme.<span class="emoji">🌹</span><br>
+    Gracias por tus noches sin dormir cuidándome cuando estaba enfermo.<span class="emoji">🌹</span><br>
+    Gracias por tus consejos aunque a veces eran difíciles de escuchar.<span class="emoji">🌹</span><br>
+    Gracias por enseñarme que el esfuerzo y la dedicación valen la pena.<span class="emoji">🌹</span><br>
+    Gracias por tu paciencia en los momentos complicados.<span class="emoji">🌹</span><br>
+    Gracias por mostrarme con tu ejemplo cómo enfrentar la vida con dignidad.<span class="emoji">🌹</span><br>
+    Gracias por todo lo que haces sin esperar nada a cambio.<span class="emoji">🌹</span>
+  </p>
+</section>
+
+<section class="razones-mama">
+  <h2>Razones por las que merece lo mejor este año 🌹🌹</h2>
+  <p>
+    Gracias por su amor incondicional que nunca falla.<span class="emoji">🌹</span><br>
+    Gracias por enseñarme a ser fuerte y resiliente.<span class="emoji">🌹</span><br>
+    Gracias por sus consejos llenos de sabiduría.<span class="emoji">🌹</span><br>
+    Gracias por apoyarme en cada uno de mis sueños.<span class="emoji">🌹</span><br>
+    Gracias por sus sacrificios silenciosos que me hicieron crecer.<span class="emoji">🌹</span><br>
+    Gracias por enseñarme a valorar lo importante de la vida.<span class="emoji">🌹</span><br>
+    Gracias por su paciencia y dedicación en cada momento.<span class="emoji">🌹</span><br>
+    Gracias por siempre buscar lo mejor para mí.<span class="emoji">🌹</span>
+  </p>
+</section>
+
+<section class="orgullo-mama">
+  <h2>Mensaje sobre lo orgulloso que estoy de ella 🌹🌹</h2>
+  <p>
+    Estoy orgulloso de tu dedicación y esfuerzo diario.<span class="emoji">🌹</span><br>
+    Estoy orgulloso de cómo siempre cuidas y apoyas a los demás.<span class="emoji">🌹</span><br>
+    Estoy orgulloso de tu valentía para enfrentar los retos de la vida.<span class="emoji">🌹</span><br>
+    Estoy orgulloso de tu sabiduría y consejos que me guían.<span class="emoji">🌹</span><br>
+    Estoy orgulloso de tu amor incondicional que nunca falla.<span class="emoji">🌹</span><br>
+    Estoy orgulloso de la paciencia y la dedicación que pones en todo.<span class="emoji">🌹</span><br>
+    Estoy orgulloso de todo lo que me has enseñado con tu ejemplo.<span class="emoji">🌹</span><br>
+    Estoy orgulloso de la persona maravillosa que eres.<span class="emoji">🌹</span>
+  </p>
+</section>
+
+<section class="deseos-mama">
+  <h2>Mis deseos para ti 🌹🌹</h2>
+  <ul>
+    <li>Que siempre seas feliz y encuentres alegría en cada día.<span class="emoji">🌹</span></li>
+    <li>Que tengas salud y energía para cumplir todos tus sueños.<span class="emoji">🌹</span></li>
+    <li>Que nunca pierdas la esperanza, incluso en los momentos difíciles.<span class="emoji">🌹</span></li>
+    <li>Que siempre tengas amor y amistad verdadera a tu alrededor.<span class="emoji">🌹</span></li>
+    <li>Que aprendas a ser paciente y valorar cada logro.<span class="emoji">🌹</span></li>
+    <li>Que seas valiente y enfrentes los retos con confianza.<span class="emoji">🌹</span></li>
+    <li>Que nunca dejes de aprender y crecer como persona.<span class="emoji">🌹</span></li>
+    <li>Que tengas éxito en todo lo que te propongas.<span class="emoji">🌹</span></li>
+    <li>Que siempre recuerdes ser agradecido y generoso.<span class="emoji">🌹</span></li>
+    <li>Que siempre sientas mi amor y apoyo, estés donde estés.<span class="emoji">🌹</span></li>
+  </ul>
+</section>
+<section class="cartas-mama">
+  <h2>Unas cartas para leer cuando 🌹🌹</h2>
+  
+  <div class="sobre" onclick="toggleCarta(this)">
+    <div class="frente">📩 Feliz</div>
+    <div class="contenido">
+      Querida mamá, cada vez que estés feliz quiero que recuerdes cuánto te admiro. Tu alegría ilumina mi vida y me inspira a ser mejor cada día. Gracias por enseñarme a sonreír incluso en los momentos difíciles y por recordarme que siempre hay razones para celebrar. Cada logro tuyo me llena de orgullo y me hace sentir afortunado de tener una madre como tú.<span class="emoji">🌹</span>
+    </div>
+  </div>
+
+  <div class="sobre" onclick="toggleCarta(this)">
+    <div class="frente">📩 Triste</div>
+    <div class="contenido">
+      Mamá, aunque estés triste quiero que sepas que siempre estoy contigo en pensamiento y corazón. Recuerda todos los momentos hermosos que hemos compartido y todo lo que hemos superado juntas. Tu fuerza y tus enseñanzas me acompañan siempre, y quiero que nunca olvides que eres valiosa y querida. Incluso en los días grises, tu amor ilumina mi vida y me da esperanza.<span class="emoji">🌹</span>
+    </div>
+  </div>
+
+  <div class="sobre" onclick="toggleCarta(this)">
+    <div class="frente">📩 Sola</div>
+    <div class="contenido">
+      Querida mamá, sé que a veces te sientes sola, pero quiero recordarte que nunca lo estás. Cada pensamiento de amor, cada recuerdo que compartimos, cada enseñanza que me dejaste, están siempre conmigo. Tu presencia se siente en cada momento de mi vida y quiero que sientas que tu cariño me acompaña siempre, incluso cuando no estamos juntas.<span class="emoji">🌹</span>
+    </div>
+  </div>
+
+  <div class="sobre" onclick="toggleCarta(this)">
+    <div class="frente">📩 Enojada conmigo</div>
+    <div class="contenido">
+      Mamá, sé que a veces puedo equivocarme y que te puedas sentir enojada conmigo, pero quiero que sepas que siempre aprendo de ti. Cada regaño tuyo me ayuda a crecer y a ser mejor persona. Te respeto y valoro tus palabras y tu paciencia. Mi intención siempre es hacerte sentir orgullosa y aprender de tus ejemplos, y aunque a veces falle, nunca dejo de querer mejorar.<span class="emoji">🌹</span>
+    </div>
+  </div>
+</section>
+
+<script>
+  function toggleCarta(element) {
+    element.classList.toggle('abierto');
+  }
+</script>
+
+<section class="holograma-section">
+  <h2>💬 Pregúntale al holograma</h2>
+
+  <div class="holograma-container">
+    <div class="holograma-avatar">🤖</div>
+
+    <div class="holograma-texto" id="respuestaTexto">
+      Esperando respuesta...
+    </div>
+
+    <input
+      type="text"
+      id="preguntaInput"
+      placeholder="Escribe tu pregunta..."
+    />
+
+    <button onclick="enviarPregunta()">Enviar pregunta</button>
+  </div>
+
+  <script type="module">
+    // 🔹 Importar Firebase
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+    import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js";
+
+    // 🔹 Configuración Firebase
+    const firebaseConfig = {
+      apiKey: "AIzaSyDyiRgrLL5zE2fxq19dDSNouTxBO0VHl_0",
+      authDomain: "holograma-mama2.firebaseapp.com",
+      databaseURL: "https://holograma-mama2-default-rtdb.firebaseio.com",
+      projectId: "holograma-mama2",
+      storageBucket: "holograma-mama2.firebasestorage.app",
+      messagingSenderId: "1078673943988",
+      appId: "1:1078673943988:web:31199eeb041fb7130696e1"
+    };
+
+    // 🔹 Inicializar Firebase
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    // 🔹 Enviar pregunta (PC)
+    window.enviarPregunta = function () {
+      const input = document.getElementById("preguntaInput");
+      const pregunta = input.value.trim();
+      if (!pregunta) return;
+
+      set(ref(db, "holograma/pregunta"), pregunta);
+      input.value = "";
+    };
+
+    // 🔹 Escuchar respuestas (desde el celular)
+    onValue(ref(db, "holograma/respuesta"), (snapshot) => {
+      const texto = snapshot.val();
+      if (!texto) return;
+
+      document.getElementById("respuestaTexto").textContent = texto;
+
+      // 🔊 Voz del holograma
+      speechSynthesis.cancel();
+      const voz = new SpeechSynthesisUtterance(texto);
+      voz.lang = "es-ES";
+      speechSynthesis.speak(voz);
+    });
+  </script>
+</section>
